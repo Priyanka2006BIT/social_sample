@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMPERIAL | The Sovereign Network</title>
+    
+    <!-- 1. Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. Royal Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- 3. Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- 4. Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'royal': ['Cinzel', 'serif'],
+                        'body': ['Lato', 'sans-serif'],
+                    },
+                    colors: {
+                        'cream': '#FDFBF7',
+                        'gold': '#C5A028',
+                        'gold-light': '#F4E5BC',
+                        'dark': '#1A1A1A',
+                        'glass': 'rgba(255, 255, 255, 0.85)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar for Middle Section */
+        .royal-scroll::-webkit-scrollbar { width: 6px; }
+        .royal-scroll::-webkit-scrollbar-track { background: transparent; }
+        .royal-scroll::-webkit-scrollbar-thumb { background: #C5A028; border-radius: 10px; }
+        
+        /* Hide Scrollbar for Stories */
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Golden Snow Animation */
+        .snowflake {
+            position: fixed; top: -10px; width: 4px; height: 4px; background: #C5A028;
+            border-radius: 50%; opacity: 0.6; animation: fall linear infinite; pointer-events: none; z-index: 0;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(0px); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(110vh) translateX(20px); opacity: 0; }
+        }
+        /* Randomize Snow */
+        .snowflake:nth-child(1) { left: 10%; animation-duration: 10s; }
+        .snowflake:nth-child(2) { left: 20%; animation-duration: 15s; width: 6px; height: 6px; }
+        .snowflake:nth-child(3) { left: 30%; animation-duration: 8s; }
+        .snowflake:nth-child(4) { left: 50%; animation-duration: 14s; }
+        .snowflake:nth-child(5) { left: 70%; animation-duration: 11s; }
+        .snowflake:nth-child(6) { left: 90%; animation-duration: 13s; }
+
+        /* Zoom Effect */
+        .zoom-container { overflow: hidden; }
+        .zoom-img { transition: transform 0.8s ease; width: 100%; height: 100%; object-fit: cover; }
+        .group:hover .zoom-img { transform: scale(1.1); }
+    </style>
+</head>
+
+<body class="bg-cream text-dark font-body h-screen overflow-hidden relative selection:bg-gold selection:text-white">
+
+    <!-- BACKGROUND SNOW -->
+    <div id="snow-container">
+        <div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div>
+        <div class="snowflake"></div><div class="snowflake"></div><div class="snowflake"></div>
+    </div>
+
+    <!-- MAIN LAYOUT (Fixed Sidebar, Scrollable Middle) -->
+    <div class="max-w-[1600px] mx-auto h-full grid grid-cols-12 gap-6 p-6 relative z-10">
+
+        <!-- =======================
+             LEFT SIDEBAR (Fixed)
+             ======================= -->
+        <aside class="col-span-3 h-full bg-glass backdrop-blur-xl rounded-[30px] border border-gold/20 flex flex-col p-8 shadow-xl">
+            
+            <!-- Logo -->
+            <div class="mb-10 text-center">
+                <i class="fa-solid fa-crown text-5xl text-gold mb-4 drop-shadow-sm"></i>
+                <h1 class="font-royal text-4xl font-bold tracking-widest text-dark">IMPERIAL</h1>
+                <div class="w-16 h-[2px] bg-gold mx-auto mt-4"></div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="space-y-2 flex-1">
+                <a href="#grand-hall" class="flex items-center gap-4 px-6 py-4 rounded-xl hover:bg-gold hover:text-white transition-all duration-300 group">
+                    <i class="fa-solid fa-landmark text-xl w-8"></i>
+                    <span class="font-royal text-lg tracking-wide">Grand Hall</span>
+                </a>
+                <a href="#society" class="flex items-center gap-4 px-6 py-4 rounded-xl hover:bg-gold hover:text-white transition-all duration-300 group">
+                    <i class="fa-solid fa-users text-xl w-8"></i>
+                    <span class="font-royal text-lg tracking-wide">Society</span>
+                </a>
+                <a href="#treasury" class="flex items-center gap-4 px-6 py-4 rounded-xl hover:bg-gold hover:text-white transition-all duration-300 group">
+                    <i class="fa-solid fa-gem text-xl w-8"></i>
+                    <span class="font-royal text-lg tracking-wide">Treasury</span>
+                </a>
+                <a href="#decrees" class="flex items-center gap-4 px-6 py-4 rounded-xl hover:bg-gold hover:text-white transition-all duration-300 group">
+                    <i class="fa-solid fa-scroll text-xl w-8"></i>
+                    <span class="font-royal text-lg tracking-wide">Decrees</span>
+                </a>
+            </nav>
+
+            <!-- User Profile -->
+            <div class="mt-auto flex items-center gap-4 p-4 bg-white/50 rounded-2xl border border-gold/30 cursor-pointer hover:shadow-md transition">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200" class="w-12 h-12 rounded-full border-2 border-gold object-cover">
+                <div>
+                    <h4 class="font-royal font-bold">Lord Alexander</h4>
+                    <p class="text-[10px] tracking-[0.2em] text-gold uppercase">Duke of York</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- =======================
+             MIDDLE FEED (Scrollable)
+             ======================= -->
+        <main class="col-span-6 h-full bg-glass/50 backdrop-blur-md rounded-[30px] border border-white/50 shadow-2xl overflow-y-auto royal-scroll relative">
+            
+            <!-- 1. HERO BANNER -->
+            <header class="relative h-[400px] m-4 rounded-[25px] overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1545558014-a69f980e2d5b?q=80&w=1200" class="zoom-img">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent flex flex-col justify-end p-10 text-white">
+                    <span class="bg-gold text-dark text-xs font-bold px-3 py-1 rounded w-fit mb-3 tracking-widest">ROYAL EVENT</span>
+                    <h2 class="font-royal text-5xl mb-2">The Winter Solstice Gala</h2>
+                    <p class="font-light text-cream/80">Experience elegance at the Palace of Versailles.</p>
+                </div>
+            </header>
+
+            <!-- 2. STORIES (Society) -->
+            <section class="px-8 py-6 border-b border-gold/10">
+                <h3 class="font-royal text-2xl mb-4 text-dark">High Society</h3>
+                <div class="flex gap-6 overflow-x-auto hide-scroll pb-2">
+                    <!-- Story Items -->
+                    <div class="flex flex-col items-center gap-2 cursor-pointer min-w-[80px]">
+                        <div class="w-20 h-20 rounded-full p-[3px] border-2 border-gold">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200" class="w-full h-full rounded-full object-cover">
+                        </div>
+                        <span class="text-xs font-bold tracking-wide">Duchess</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 cursor-pointer min-w-[80px]">
+                        <div class="w-20 h-20 rounded-full p-[3px] border-2 border-gold">
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=200" class="w-full h-full rounded-full object-cover">
+                        </div>
+                        <span class="text-xs font-bold tracking-wide">Prince</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 cursor-pointer min-w-[80px]">
+                        <div class="w-20 h-20 rounded-full p-[3px] border-2 border-gray-400">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200" class="w-full h-full rounded-full object-cover">
+                        </div>
+                        <span class="text-xs font-bold tracking-wide">Countess</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 cursor-pointer min-w-[80px]">
+                        <div class="w-20 h-20 rounded-full p-[3px] border-2 border-gray-400">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200" class="w-full h-full rounded-full object-cover">
+                        </div>
+                        <span class="text-xs font-bold tracking-wide">Baron</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. MAIN FEED -->
+            <section class="p-8 space-y-10">
+                
+                <!-- Post 1 (Image) -->
+                <article class="bg-white p-6 rounded-[2rem] shadow-sm border border-gold/20">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-royal text-lg font-bold">Duchess Anna</h4>
+                            <p class="text-xs text-gray-400 tracking-widest">VIENNA • 2 HRS AGO</p>
+                        </div>
+                    </div>
+                    <div class="h-[400px] zoom-container rounded-2xl mb-4 group">
+                        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=800" class="zoom-img">
+                    </div>
+                    <p class="font-royal text-xl italic text-dark mb-2">"Simplicity is the keynote of all true elegance."</p>
+                    <div class="flex gap-4 text-gold text-xl mt-4">
+                        <i class="fa-regular fa-heart cursor-pointer hover:font-bold"></i>
+                        <i class="fa-regular fa-comment cursor-pointer hover:font-bold"></i>
+                        <i class="fa-regular fa-paper-plane ml-auto cursor-pointer"></i>
+                    </div>
+                </article>
+
+                <!-- Post 2 (Treasury/Shop Grid) -->
+                <article class="bg-dark text-cream p-8 rounded-[2rem] shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-gold/10 rounded-full blur-[80px]"></div>
+                    <div class="flex justify-between items-center mb-6 relative z-10">
+                        <h3 class="font-royal text-3xl text-gold">New Acquisitions</h3>
+                        <button class="text-xs border border-gold px-4 py-2 rounded-full hover:bg-gold hover:text-dark transition">VIEW ALL</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 relative z-10">
+                        <div class="bg-white/10 p-4 rounded-xl group cursor-pointer hover:bg-white/20 transition">
+                            <div class="h-32 overflow-hidden rounded-lg mb-3">
+                                <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=400" class="zoom-img">
+                            </div>
+                            <h4 class="font-royal">Vintage Timepiece</h4>
+                            <p class="text-gold text-xs">2,500 COINS</p>
+                        </div>
+                        <div class="bg-white/10 p-4 rounded-xl group cursor-pointer hover:bg-white/20 transition">
+                            <div class="h-32 overflow-hidden rounded-lg mb-3">
+                                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=400" class="zoom-img">
+                            </div>
+                            <h4 class="font-royal">Diamond Ring</h4>
+                            <p class="text-gold text-xs">8,900 COINS</p>
+                        </div>
+                        <div class="bg-white/10 p-4 rounded-xl group cursor-pointer hover:bg-white/20 transition">
+                            <div class="h-32 overflow-hidden rounded-lg mb-3">
+                                <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=400" class="zoom-img">
+                            </div>
+                            <h4 class="font-royal">Royal Handbag</h4>
+                            <p class="text-gold text-xs">4,200 COINS</p>
+                        </div>
+                        <div class="bg-white/10 p-4 rounded-xl group cursor-pointer hover:bg-white/20 transition">
+                            <div class="h-32 overflow-hidden rounded-lg mb-3">
+                                <img src="https://images.unsplash.com/photo-1563170351-be82bc888aa4?q=80&w=400" class="zoom-img">
+                            </div>
+                            <h4 class="font-royal">Signature Scent</h4>
+                            <p class="text-gold text-xs">1,100 COINS</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 3 (Architectural) -->
+                <article class="bg-white p-6 rounded-[2rem] shadow-sm border border-gold/20">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=100" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-royal text-lg font-bold">Prince Henry</h4>
+                            <p class="text-xs text-gray-400 tracking-widest">ROME • 5 HRS AGO</p>
+                        </div>
+                    </div>
+                    <div class="h-[400px] zoom-container rounded-2xl mb-4 group">
+                        <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=800" class="zoom-img">
+                    </div>
+                    <p class="font-royal text-lg text-dark">The architecture here speaks a language of its own.</p>
+                </article>
+
+            </section>
+        </main>
+
+        <!-- =======================
+             RIGHT SIDEBAR (Fixed Widgets)
+             ======================= -->
+        <aside class="col-span-3 h-full bg-glass backdrop-blur-xl rounded-[30px] border border-gold/20 p-8 shadow-xl flex flex-col gap-8">
+            
+            <!-- Search -->
+            <div class="relative">
+                <input type="text" placeholder="Search the archives..." class="w-full bg-white/50 border border-gold/30 rounded-full py-3 pl-12 pr-4 focus:outline-none focus:border-gold font-royal text-sm placeholder-gray-500">
+                <i class="fa-solid fa-magnifying-glass absolute left-5 top-4 text-gold"></i>
+            </div>
+
+            <!-- Events Widget -->
+            <div class="bg-white p-6 rounded-2xl border border-gold/10 shadow-sm">
+                <h3 class="font-royal text-xl mb-4 flex justify-between items-center">
+                    Upcoming Galas <i class="fa-regular fa-calendar text-gold"></i>
+                </h3>
+                <div class="space-y-4">
+                    <div class="flex gap-3 items-center group cursor-pointer">
+                        <div class="bg-dark text-gold p-3 rounded-lg text-center min-w-[50px]">
+                            <span class="block text-[10px] font-bold">OCT</span>
+                            <span class="block text-lg font-royal">12</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm font-royal group-hover:text-gold transition">Autumn Ball</h4>
+                            <p class="text-xs text-gray-500">Buckingham Palace</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 items-center group cursor-pointer">
+                        <div class="bg-white border border-gold text-dark p-3 rounded-lg text-center min-w-[50px]">
+                            <span class="block text-[10px] font-bold">DEC</span>
+                            <span class="block text-lg font-royal">05</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm font-royal group-hover:text-gold transition">Winter Opera</h4>
+                            <p class="text-xs text-gray-500">Vienna State Opera</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trending Widget -->
+            <div class="bg-gradient-to-br from-dark to-gray-800 text-cream p-6 rounded-2xl shadow-lg">
+                <h3 class="font-royal text-xl mb-4 text-gold">Trending Topics</h3>
+                <ul class="space-y-3 text-sm font-light">
+                    <li class="flex justify-between items-center cursor-pointer hover:text-gold transition">
+                        <span>#RoyalWedding</span>
+                        <span class="text-[10px] border border-gold/30 px-2 py-1 rounded">12k</span>
+                    </li>
+                    <li class="flex justify-between items-center cursor-pointer hover:text-gold transition">
+                        <span>#VintageCars</span>
+                        <span class="text-[10px] border border-gold/30 px-2 py-1 rounded">8k</span>
+                    </li>
+                    <li class="flex justify-between items-center cursor-pointer hover:text-gold transition">
+                        <span>#FineArtAuction</span>
+                        <span class="text-[10px] border border-gold/30 px-2 py-1 rounded">5k</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Footer -->
+            <div class="mt-auto text-center text-xs text-gray-500 font-royal tracking-widest">
+                <p>&copy; 2025 IMPERIAL NETWORK</p>
+            </div>
+
+        </aside>
+
+    </div>
+
+</body>
+</html>
